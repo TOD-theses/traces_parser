@@ -1,16 +1,66 @@
-from traces_parser.parser.events_parser import parse_events
+import pytest
+from traces_parser.parser.events_parser import (
+    parse_events_eip3155,
+    parse_events_struct_logs,
+)
 from traces_parser.datatypes.hexstring import HexString
 
+eip3155_jsonl = [
+    '{"pc":0,"op":96,"gas":"0x2284c","gasCost":"0x3","stack":[],"depth":1,"returnData":"0x","refund":"0x0","memSize":"0","opName":"PUSH1","memory":"0x"}',
+    '{"pc":2,"op":96,"gas":"0x22849","gasCost":"0x3","stack":["0x80"],"depth":1,"returnData":"0x","refund":"0x0","memSize":"0","opName":"PUSH1","memory":"0x"}',
+    '{"pc":4,"op":82,"gas":"0x22846","gasCost":"0xc","stack":["0x80","0x40"],"depth":1,"returnData":"0x","refund":"0x0","memSize":"0","opName":"MSTORE","memory":"0x"}',
+    '{"pc":5,"op":96,"gas":"0x2283a","gasCost":"0x3","stack":[],"depth":1,"returnData":"0x","refund":"0x0","memSize":"96","opName":"PUSH1","memory":"0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080"}',
+]
+struct_logs = [
+    {
+        "depth": 1,
+        "gas": 1537802,
+        "gasCost": 3,
+        "memory": [],
+        "op": "PUSH1",
+        "pc": 0,
+        "stack": [],
+    },
+    {
+        "depth": 1,
+        "gas": 1537799,
+        "gasCost": 3,
+        "memory": [],
+        "op": "PUSH1",
+        "pc": 2,
+        "stack": ["0x80"],
+    },
+    {
+        "depth": 1,
+        "gas": 1537796,
+        "gasCost": 12,
+        "memory": [],
+        "op": "MSTORE",
+        "pc": 4,
+        "stack": ["0x80", "0x40"],
+    },
+    {
+        "depth": 1,
+        "gas": 1537784,
+        "gasCost": 3,
+        "memory": [
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "0000000000000000000000000000000000000000000000000000000000000080",
+        ],
+        "op": "PUSH1",
+        "pc": 5,
+        "stack": [],
+    },
+]
 
-def test_events_parser():
-    jsonl = [
-        '{"pc":0,"op":96,"gas":"0x2284c","gasCost":"0x3","stack":[],"depth":1,"returnData":"0x","refund":"0x0","memSize":"0","opName":"PUSH1","memory":"0x"}',
-        '{"pc":2,"op":96,"gas":"0x22849","gasCost":"0x3","stack":["0x80"],"depth":1,"returnData":"0x","refund":"0x0","memSize":"0","opName":"PUSH1","memory":"0x"}',
-        '{"pc":4,"op":82,"gas":"0x22846","gasCost":"0xc","stack":["0x80","0x40"],"depth":1,"returnData":"0x","refund":"0x0","memSize":"0","opName":"MSTORE","memory":"0x"}',
-        '{"pc":5,"op":96,"gas":"0x2283a","gasCost":"0x3","stack":[],"depth":1,"returnData":"0x","refund":"0x0","memSize":"96","opName":"PUSH1","memory":"0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080"}',
-    ]
 
-    events = list(parse_events(jsonl))
+@pytest.mark.parametrize(
+    "events_parser,traces",
+    [(parse_events_eip3155, eip3155_jsonl), (parse_events_struct_logs, struct_logs)],
+)
+def test_events_parser(events_parser, traces):
+    events = list(events_parser(traces))
 
     assert len(events) == 4
     assert events[0].op == 96

@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from traces_parser.parser.events_parser import parse_events
+from traces_parser.parser.events_parser import parse_events_eip3155
 from traces_parser.parser.instructions_parser import (
     parse_transaction,
 )
@@ -25,7 +25,9 @@ def test_sample_traces_analysis_e2e(
         / "actual"
         / "0xb8fbee3430ed8cfb8793407b61c4d801e61b48c08123ceaed4137643aa9c79a6.jsonl"
     ) as trace_file:
-        parsed_transaction = parse_transaction(metadata, parse_events(trace_file))
+        parsed_transaction = parse_transaction(
+            metadata, parse_events_eip3155(trace_file)
+        )
 
         # Call Trees are as expected
         # see https://etherscan.io/tx-decoder?tx=0xb8fbee3430ed8cfb8793407b61c4d801e61b48c08123ceaed4137643aa9c79a6

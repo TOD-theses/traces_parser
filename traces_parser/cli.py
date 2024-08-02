@@ -2,9 +2,13 @@
 
 from argparse import ArgumentParser
 from importlib.metadata import version
+import json
 from pathlib import Path
 
-from traces_parser.parser.events_parser import parse_events
+from traces_parser.parser.events_parser import (
+    parse_events_eip3155,
+    parse_events_struct_logs,
+)
 from traces_parser.parser.instructions_parser import parse_transaction
 from traces_parser.utils.metadata_file_loader import load_metadata_file
 
@@ -15,7 +19,13 @@ def main():
         "--version", action="version", version="%(prog)s " + version("traces_parser")
     )
     parser.add_argument(
-        "--trace", type=Path, required=True, help="Path to the EIP-3155 trace"
+        "--trace", type=Path, required=True, help="Path to the trace file"
+    )
+    parser.add_argument(
+        "--trace-type",
+        choices=("eip3155", "structLogs"),
+        default="structLogs",
+        help="Format of the traces",
     )
     parser.add_argument(
         "--metadata",
@@ -35,9 +45,12 @@ def main():
     )
 
     with open(trace_path) as trace_file:
-        parsed_transaction = parse_transaction(
-            transaction_parsing_info, parse_events(trace_file)
-        )
+        if args.trace_type == "eip3155":
+            events = parse_events_eip3155(trace_file)
+        else:
+            events = parse_events_struct_logs(json.load(trace_file)["structLogs"])
+
+        parsed_transaction = parse_transaction(transaction_parsing_info, events)
 
         print(f"Parsed {len(parsed_transaction.instructions)} instructions")
 
