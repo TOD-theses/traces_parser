@@ -122,7 +122,6 @@ def update_call_context(
 
     return next_call_context
 
-
 def exit_call_context(
     current_call_context: CallContext, instruction_opcode: int, next_depth: int
 ) -> CallContext:

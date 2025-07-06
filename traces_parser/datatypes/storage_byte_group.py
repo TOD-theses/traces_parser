@@ -2,19 +2,6 @@ from typing import Literal
 from traces_parser.datatypes.hexstring import HexString
 
 
-class StorageByte:
-    def __init__(self, byte: bytes, created_at_step_index: int) -> None:
-        self._byte = byte
-        self._created_at_step_index = created_at_step_index
-        # self.touched_at_step_indexes: list[int] = []
-
-    def __str__(self) -> str:
-        return self._byte.decode("utf-8")
-
-    def __repr__(self) -> str:
-        return f'<{self._byte.decode("utf-8")},{self._created_at_step_index}>'
-
-
 class StorageByteGroup:
     def __init__(
         self, hexstring: HexString = HexString(""), step_indexes: list[int] = []

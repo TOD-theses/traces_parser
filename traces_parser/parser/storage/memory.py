@@ -33,7 +33,7 @@ class Memory:
             self._expand(step_index)
 
     def _expand(self, step_index: int):
-        self._memory += StorageByteGroup.from_hexstring(HexString.zeros(32), step_index)
+        self._memory += StorageByteGroup.from_hexstring(HexString.zeros(32), step_index) # pragma: no mutate
 
     def size(self) -> int:
         """Get size in bytes"""

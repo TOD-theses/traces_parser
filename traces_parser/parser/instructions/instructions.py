@@ -165,9 +165,9 @@ class CALL(CallInstruction):
     @property
     @override
     def child_input(self) -> StorageByteGroup:
-        assert (
-            self.flow.writes.calldata is not None
-        ), f"Tried to get CALL data but contains no write for it: {self.flow}"
+        assert self.flow.writes.calldata is not None, (
+            f"Tried to get CALL data but contains no write for it: {self.flow}"
+        )
         return self.flow.writes.calldata.value
 
     @property
@@ -178,7 +178,9 @@ class CALL(CallInstruction):
     def get_return_writes(
         self, env: ParsingEnvironment, output_oracle: InstructionOutputOracle
     ) -> StorageWrites:
-        assert env.last_executed_sub_context, f"Tried to get call return writes, but did not find last executed sub context: {env}"
+        assert env.last_executed_sub_context, (
+            f"Tried to get call return writes, but did not find last executed sub context: {env}"
+        )
         child_context = env.last_executed_sub_context
         _, _, _, _, _, offset_access, size_access = self.flow.accesses.stack
         offset = offset_access.value.get_hexstring().as_int()
@@ -247,9 +249,9 @@ class STATICCALL(CallInstruction):
     @property
     @override
     def child_input(self) -> StorageByteGroup:
-        assert (
-            self.flow.writes.calldata is not None
-        ), f"Tried to get STATICCALL data but contains no write for it: {self.flow}"
+        assert self.flow.writes.calldata is not None, (
+            f"Tried to get STATICCALL data but contains no write for it: {self.flow}"
+        )
         return self.flow.writes.calldata.value
 
     @property
@@ -260,7 +262,9 @@ class STATICCALL(CallInstruction):
     def get_return_writes(
         self, env: ParsingEnvironment, output_oracle: InstructionOutputOracle
     ) -> StorageWrites:
-        assert env.last_executed_sub_context, f"Tried to get call return writes, but did not find last executed sub context: {env}"
+        assert env.last_executed_sub_context, (
+            f"Tried to get call return writes, but did not find last executed sub context: {env}"
+        )
         child_context = env.last_executed_sub_context
         _, _, _, _, offset_access, size_access = self.flow.accesses.stack
         offset = offset_access.value.get_hexstring().as_int()
@@ -329,9 +333,9 @@ class DELEGATECALL(CallInstruction):
     @property
     @override
     def child_input(self) -> StorageByteGroup:
-        assert (
-            self.flow.writes.calldata is not None
-        ), f"Tried to get DELEGATECALL data but contains no write for it: {self.flow}"
+        assert self.flow.writes.calldata is not None, (
+            f"Tried to get DELEGATECALL data but contains no write for it: {self.flow}"
+        )
         return self.flow.writes.calldata.value
 
     @property
@@ -343,7 +347,9 @@ class DELEGATECALL(CallInstruction):
     def get_return_writes(
         self, env: ParsingEnvironment, output_oracle: InstructionOutputOracle
     ) -> StorageWrites:
-        assert env.last_executed_sub_context, f"Tried to get call return writes, but did not find last executed sub context: {env}"
+        assert env.last_executed_sub_context, (
+            f"Tried to get call return writes, but did not find last executed sub context: {env}"
+        )
         child_context = env.last_executed_sub_context
         _, _, _, _, offset_access, size_access = self.flow.accesses.stack
         offset = offset_access.value.get_hexstring().as_int()
@@ -412,9 +418,9 @@ class CALLCODE(CallInstruction):
     @property
     @override
     def child_input(self) -> StorageByteGroup:
-        assert (
-            self.flow.writes.calldata is not None
-        ), f"Tried to get CALLCODE data but contains no write for it: {self.flow}"
+        assert self.flow.writes.calldata is not None, (
+            f"Tried to get CALLCODE data but contains no write for it: {self.flow}"
+        )
         return self.flow.writes.calldata.value
 
     @property
@@ -425,7 +431,9 @@ class CALLCODE(CallInstruction):
     def get_return_writes(
         self, env: ParsingEnvironment, output_oracle: InstructionOutputOracle
     ) -> StorageWrites:
-        assert env.last_executed_sub_context, f"Tried to get call return writes, but did not find last executed sub context: {env}"
+        assert env.last_executed_sub_context, (
+            f"Tried to get call return writes, but did not find last executed sub context: {env}"
+        )
         child_context = env.last_executed_sub_context
         _, _, _, _, _, offset_access, size_access = self.flow.accesses.stack
         offset = offset_access.value.get_hexstring().as_int()

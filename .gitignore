@@ -1,6 +1,9 @@
 # analysis output
 out/
 
+# Mutation testing
+mutants/
+
 # performance benchmark
 output.prof
 
